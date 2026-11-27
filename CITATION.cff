@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use AuRobust, please cite it as below."
+title: "AuRobust: corruption-robustness benchmarking for audio classifiers"
+type: software
+version: 0.2.0
+# date-released: fill in on the day the v0.2.0 tag is made
+license: MIT
+# Code is MIT-licensed; result files are CC BY 4.0, and files derived from ESC-50 remain under CC BY-NC 3.0.
+authors:
+  - family-names: Palta
+    given-names: Olcay
+    affiliation: "Bitlis Eren University, Technical Sciences Vocational School, Electronics and Automation"
+    orcid: "https://orcid.org/0000-0002-7496-2101"
+keywords:
+  - audio classification
+  - robustness
+  - distribution shift
+  - benchmark
+  - audio codecs
+repository-code: "https://github.com/olcaypalta/aurobust"
+# doi: add the Zenodo DOI after the v0.2.0 release is archived
+abstract: >-
+  AuRobust corrupts a labelled audio test set with 18 corruptions in five families (noise,
+  environment, signal, channel, transmission) at five fixed severities, runs any number of
+  classifiers on every condition and reports accuracy, CE, mCE, relative mCE and ECE with
+  paired bootstrap intervals (resampling speakers or source recordings). Corrupted sets are versioned and hash-verified.

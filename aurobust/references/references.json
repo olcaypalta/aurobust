@@ -1,0 +1,89 @@
+{
+ "esc50": {
+  "model": "clap-htsat-unfused",
+  "model_id": "laion/clap-htsat-unfused",
+  "file": "esc50__clap-htsat-unfused__v0.1.0.csv",
+  "dataset": {
+   "type": "esc50",
+   "folds": "all",
+   "subset": null,
+   "subset_seed": null,
+   "n_clips": 2000,
+   "sample_rate": 44100
+  },
+  "aurobust_version": "0.1.0",
+  "severities": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "source_run": "results/2026-11-27_E1g_esc50_full",
+  "rows": 271,
+  "sha256": "e15b0063ad1fff36ade20876c98000b0dcc6c3f7fdf4740105cb64bc4910c1ab",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "packages": {
+   "torch": "2.8.0+cu128",
+   "transformers": "5.24.1",
+   "numpy": "2.1.2",
+   "scipy": "1.18.1",
+   "librosa": "1.0.1",
+   "soundfile": "0.14.0",
+   "lameenc": "1.9.0",
+   "libsndfile": "1.2.2"
+  },
+  "note": "Point estimates only (no per-clip predictions). A CE/mCE computed against this file is comparable with published AuRobust numbers only for the same clip set, severities and corruption options.",
+  "items_file": "esc50__items__v0.1.0.csv",
+  "items_sha256": "2a4ba2cb0f811b5c08b94ba5da090598b05e50da253e4161fcac4947893bfe5b"
+ },
+ "speech_commands": {
+  "model": "wav2vec2-base-ks",
+  "model_id": "superb/wav2vec2-base-superb-ks",
+  "file": "speech_commands__wav2vec2-base-ks__v0.1.0.csv",
+  "dataset": {
+   "type": "speech_commands",
+   "include_silence": false,
+   "include_unknown": true,
+   "subset": 1100,
+   "subset_seed": 0,
+   "n_clips": 1100,
+   "sample_rate": 16000
+  },
+  "aurobust_version": "0.1.0",
+  "severities": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "source_run": "results/2026-11-27_E2g_speech_commands",
+  "rows": 271,
+  "sha256": "32323c87412cdf5e07254cac612dab26a2995fb0dfb3798b6ba00956301a4af0",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "packages": {
+   "torch": "2.8.0+cu128",
+   "transformers": "5.24.1",
+   "numpy": "2.1.2",
+   "scipy": "1.18.1",
+   "librosa": "1.0.1",
+   "soundfile": "0.14.0",
+   "lameenc": "1.9.0",
+   "libsndfile": "1.2.2"
+  },
+  "note": "Point estimates only (no per-clip predictions). A CE/mCE computed against this file is comparable with published AuRobust numbers only for the same clip set, severities and corruption options.",
+  "items_file": "speech_commands__items__v0.1.0.csv",
+  "items_sha256": "2c05385f45a53d9faa89d501773a5af1593ea501dfc348640f5d58d1203ea919"
+ }
+}

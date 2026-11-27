@@ -1,0 +1,12 @@
+# Minimal example: CLAP zero-shot on 100 ESC-50 clips, 4 corruptions, 3 seeds.
+# Run:  aurobust run --config examples/esc50_clap.yaml
+title: "ESC-50 example"
+output_dir: aurobust_results/esc50_example
+dataset: {type: esc50, root: data/ESC-50, subset: 100, subset_seed: 0}   # downloads ESC-50 (~600 MB) if missing
+models:
+  - {type: clap, id: laion/clap-htsat-unfused, name: clap-unfused}
+reference_model: clap-unfused
+corruptions: [gaussian_noise, reverberation, mp3, packet_loss]
+severities: [1, 2, 3, 4, 5]
+seeds: [0, 1, 2]
+workers: 2

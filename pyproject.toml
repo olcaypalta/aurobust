@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aurobust"
+version = "0.2.0"
+description = "Corruption-robustness benchmarking for audio classifiers (ImageNet-C style, physical-unit severities)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Olcay Palta"}]
+requires-python = ">=3.12"  # only 3.12 is tested so far; lower once CI covers 3.9-3.11
+keywords = ["audio classification", "robustness", "distribution shift", "benchmark", "corruptions", "audio codecs"]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.12",
+               "Topic :: Multimedia :: Sound/Audio :: Analysis", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+dependencies = ["numpy>=1.23", "scipy>=1.9", "soundfile>=0.12", "librosa>=0.10", "pandas>=1.5", "pyyaml>=6",
+                "matplotlib>=3.6"]
+
+[project.optional-dependencies]
+codecs = ["lameenc>=1.4"]
+models = ["torch>=2.0", "transformers>=4.40"]
+all = ["lameenc>=1.4", "torch>=2.0", "transformers>=4.40"]
+test = ["pytest>=7"]
+
+[project.scripts]
+aurobust = "aurobust.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aurobust*"]
+
+[tool.setuptools.package-data]
+aurobust = ["references/*.csv", "references/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: downloads Hugging Face models"]
