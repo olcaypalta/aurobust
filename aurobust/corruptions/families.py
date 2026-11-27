@@ -1,6 +1,6 @@
 # AuRobust: built-in corruptions in five families with five severities
 # Prepared by Olcay Palta
-"""The 16 built-in corruptions in five families.
+"""The 18 built-in corruptions in five families.
 
 Severity parameters are listed in each ``register`` call and exported by
 ``aurobust.severity_table()``. All corruptions keep the input length.
